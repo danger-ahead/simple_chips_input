@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_chips_input/src/text_form_field_syle.dart';
 import 'package:flutter/services.dart';
 
@@ -12,10 +12,14 @@ class SimpleChipsInput extends StatefulWidget {
     required this.separatorCharacter,
     this.placeChipsSectionAbove = true,
     this.widgetContainerDecoration = const BoxDecoration(),
-    this.marginBetweenChips =
-        const EdgeInsets.symmetric(horizontal: 2.0, vertical: 1.0),
-    this.paddingInsideChipContainer =
-        const EdgeInsets.symmetric(vertical: 8.0, horizontal: 14.0),
+    this.marginBetweenChips = const EdgeInsets.symmetric(
+      horizontal: 2.0,
+      vertical: 1.0,
+    ),
+    this.paddingInsideChipContainer = const EdgeInsets.symmetric(
+      vertical: 8.0,
+      horizontal: 14.0,
+    ),
     this.paddingInsideWidgetContainer = const EdgeInsets.all(8.0),
     this.chipContainerDecoration = const BoxDecoration(
       shape: BoxShape.rectangle,
@@ -133,31 +137,28 @@ class SimpleChipsInputState extends State<SimpleChipsInput> {
   List<Widget> _buildChipsSection() {
     final List<Widget> chips = [];
     for (int i = 0; i < _chipsText.length; i++) {
-      chips.add(Container(
-        padding: widget.paddingInsideChipContainer,
-        decoration: widget.chipContainerDecoration,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: Text(
-                _chipsText[i],
-                style: widget.chipTextStyle,
-              ),
-            ),
-            if (widget.deleteIcon != null)
-              GestureDetector(
-                onTap: () {
-                  widget.onChipDeleted?.call(_chipsText[i], i);
-                  setState(() {
-                    _chipsText.removeAt(i);
-                  });
-                },
-                child: widget.deleteIcon,
-              ),
-          ],
+      chips.add(
+        Container(
+          padding: widget.paddingInsideChipContainer,
+          decoration: widget.chipContainerDecoration,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(child: Text(_chipsText[i], style: widget.chipTextStyle)),
+              if (widget.deleteIcon != null)
+                GestureDetector(
+                  onTap: () {
+                    widget.onChipDeleted?.call(_chipsText[i], i);
+                    setState(() {
+                      _chipsText.removeAt(i);
+                    });
+                  },
+                  child: widget.deleteIcon,
+                ),
+            ],
+          ),
         ),
-      ));
+      );
     }
     return chips;
   }
@@ -174,9 +175,7 @@ class SimpleChipsInputState extends State<SimpleChipsInput> {
             spacing: widget.marginBetweenChips.horizontal,
             runSpacing: widget.marginBetweenChips.vertical,
             children: [
-              if (widget.placeChipsSectionAbove) ...[
-                ..._buildChipsSection(),
-              ],
+              if (widget.placeChipsSectionAbove) ...[..._buildChipsSection()],
               KeyboardListener(
                 focusNode: FocusNode(),
                 onKeyEvent: (event) {
@@ -186,8 +185,10 @@ class SimpleChipsInputState extends State<SimpleChipsInput> {
                   if (event.logicalKey.keyLabel == widget.eraseKeyLabel) {
                     if (_controller.text.isEmpty && _chipsText.isNotEmpty) {
                       setState(() {
-                        widget.onChipDeleted
-                            ?.call(_chipsText.last, _chipsText.length - 1);
+                        widget.onChipDeleted?.call(
+                          _chipsText.last,
+                          _chipsText.length - 1,
+                        );
                         _chipsText.removeLast();
                       });
                     }
@@ -209,8 +210,10 @@ class SimpleChipsInputState extends State<SimpleChipsInput> {
                   cursorHeight: widget.textFormFieldStyle.cursorHeight,
                   onChanged: (value) {
                     if (value.endsWith(widget.createCharacter)) {
-                      _controller.text = _controller.text
-                          .substring(0, _controller.text.length - 1);
+                      _controller.text = _controller.text.substring(
+                        0,
+                        _controller.text.length - 1,
+                      );
                       _controller.selection = TextSelection.fromPosition(
                         TextPosition(offset: _controller.text.length),
                       );
@@ -273,9 +276,7 @@ class SimpleChipsInputState extends State<SimpleChipsInput> {
                   },
                 ),
               ),
-              if (!widget.placeChipsSectionAbove) ...[
-                ..._buildChipsSection(),
-              ],
+              if (!widget.placeChipsSectionAbove) ...[..._buildChipsSection()],
             ],
           ),
         ),

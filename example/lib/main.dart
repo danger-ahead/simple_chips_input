@@ -3,12 +3,12 @@
 @License: MIT
 */
 
-// refer [SelectChipsInputWidget](https://github.com/danger-ahead/simple_chips_input/blob/main/example/lib/main.dart#L86) for the actual example
-// refer [SimpleChipsInputWidget](https://github.com/danger-ahead/simple_chips_input/blob/main/example/lib/main.dart#L353) for the actual example
+// refer [SelectChipsInputWidget](https://github.com/danger-ahead/simple_chips_input/blob/main/example/lib/main.dart#L85) for the actual example
+// refer [SimpleChipsInputWidget](https://github.com/danger-ahead/simple_chips_input/blob/main/example/lib/main.dart#L349) for the actual example
 
 // ignore_for_file: depend_on_referenced_packages
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_chips_input/select_chips_input.dart';
 import 'package:simple_chips_input/simple_chips_input.dart';
 
@@ -23,9 +23,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const Home(),
     );
   }
@@ -58,27 +56,28 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-          body: _currentBody,
-          bottomNavigationBar: BottomNavigationBar(
-            currentIndex: _index,
-            selectedItemColor: Colors.green,
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.keyboard),
-                label: 'Chips Input',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.touch_app),
-                label: 'Select Chips Input',
-              ),
-            ],
-            onTap: (value) {
-              setState(() {
-                _index = value;
-                _currentBody = _body[_index];
-              });
-            },
-          )),
+        body: _currentBody,
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: _index,
+          selectedItemColor: Colors.green,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.keyboard),
+              label: 'Chips Input',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.touch_app),
+              label: 'Select Chips Input',
+            ),
+          ],
+          onTap: (value) {
+            setState(() {
+              _index = value;
+              _currentBody = _body[_index];
+            });
+          },
+        ),
+      ),
     );
   }
 }
@@ -126,27 +125,16 @@ class _SelectChipsInputWidgetState extends State<SelectChipsInputWidget> {
               prefixIcons: const [
                 Padding(
                   padding: EdgeInsets.only(right: 5.0),
-                  child: Icon(
-                    Icons.lock,
-                    size: 16.0,
-                    color: Colors.white,
-                  ),
+                  child: Icon(Icons.lock, size: 16.0, color: Colors.white),
                 ),
                 Padding(
-                    padding: EdgeInsets.only(right: 5.0),
-                    child: Icon(
-                      Icons.lock_open,
-                      size: 16.0,
-                      color: Colors.white,
-                    )),
+                  padding: EdgeInsets.only(right: 5.0),
+                  child: Icon(Icons.lock_open, size: 16.0, color: Colors.white),
+                ),
               ],
               selectedPrefixIcon: const Padding(
                 padding: EdgeInsets.only(right: 5.0),
-                child: Icon(
-                  Icons.circle,
-                  size: 16.0,
-                  color: Colors.yellow,
-                ),
+                child: Icon(Icons.circle, size: 16.0, color: Colors.yellow),
               ),
               widgetContainerDecoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16.0),
@@ -183,27 +171,16 @@ class _SelectChipsInputWidgetState extends State<SelectChipsInputWidget> {
               suffixIcons: const [
                 Padding(
                   padding: EdgeInsets.only(left: 5.0),
-                  child: Icon(
-                    Icons.sunny,
-                    size: 16.0,
-                    color: Colors.yellow,
-                  ),
+                  child: Icon(Icons.sunny, size: 16.0, color: Colors.yellow),
                 ),
                 Padding(
-                    padding: EdgeInsets.only(left: 5.0),
-                    child: Icon(
-                      Icons.cloud,
-                      size: 16.0,
-                      color: Colors.white,
-                    )),
+                  padding: EdgeInsets.only(left: 5.0),
+                  child: Icon(Icons.cloud, size: 16.0, color: Colors.white),
+                ),
                 Padding(
                   padding: EdgeInsets.only(left: 5.0),
-                  child: Icon(
-                    Icons.circle,
-                    size: 16.0,
-                    color: Colors.grey,
-                  ),
-                )
+                  child: Icon(Icons.circle, size: 16.0, color: Colors.grey),
+                ),
               ],
               widgetContainerDecoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16.0),
@@ -247,12 +224,13 @@ class _SelectChipsInputWidgetState extends State<SelectChipsInputWidget> {
                   ),
                 ),
                 Padding(
-                    padding: EdgeInsets.only(right: 5.0),
-                    child: Icon(
-                      Icons.trending_down,
-                      size: 16.0,
-                      color: Colors.white,
-                    )),
+                  padding: EdgeInsets.only(right: 5.0),
+                  child: Icon(
+                    Icons.trending_down,
+                    size: 16.0,
+                    color: Colors.white,
+                  ),
+                ),
               ],
               // removing prefix icon from chips on selection
               // the suffix icon can be removed on selection in the same way too
@@ -267,12 +245,13 @@ class _SelectChipsInputWidgetState extends State<SelectChipsInputWidget> {
                   ),
                 ),
                 Padding(
-                    padding: EdgeInsets.only(right: 5.0),
-                    child: Icon(
-                      Icons.trending_down,
-                      size: 16.0,
-                      color: Colors.white,
-                    )),
+                  padding: EdgeInsets.only(right: 5.0),
+                  child: Icon(
+                    Icons.trending_down,
+                    size: 16.0,
+                    color: Colors.white,
+                  ),
+                ),
               ],
               widgetContainerDecoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16.0),
@@ -319,19 +298,13 @@ class _SelectChipsInputWidgetState extends State<SelectChipsInputWidget> {
                 ),
               ),
               Padding(
-                  padding: EdgeInsets.only(right: 5.0),
-                  child: Icon(
-                    Icons.window,
-                    size: 16.0,
-                    color: Colors.white,
-                  )),
+                padding: EdgeInsets.only(right: 5.0),
+                child: Icon(Icons.window, size: 16.0, color: Colors.white),
+              ),
             ],
             selectedSuffixIcon: const Padding(
               padding: EdgeInsets.only(left: 5.0),
-              child: Icon(
-                Icons.check_box,
-                size: 16.0,
-              ),
+              child: Icon(Icons.check_box, size: 16.0),
             ),
             widgetContainerDecoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16.0),
@@ -351,21 +324,22 @@ class _SelectChipsInputWidgetState extends State<SelectChipsInputWidget> {
             child: Text('One chip selectable widget:'),
           ),
           SelectChipsInput(
-              chipsText: const ['System', 'Light', 'Dark'],
-              onlyOneChipSelectable: true,
-              selectedChipDecoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              selectedChipTextStyle: const TextStyle(
-                color: Colors.black,
-                fontSize: 16,
-              ),
-              onTap: (output, index) {
-                setState(() {
-                  outputSelectChipsInput = output;
-                });
-              }),
+            chipsText: const ['System', 'Light', 'Dark'],
+            onlyOneChipSelectable: true,
+            selectedChipDecoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            selectedChipTextStyle: const TextStyle(
+              color: Colors.black,
+              fontSize: 16,
+            ),
+            onTap: (output, index) {
+              setState(() {
+                outputSelectChipsInput = output;
+              });
+            },
+          ),
         ],
       ),
     );
@@ -404,7 +378,10 @@ class _SimpleChipsInputWidgetState extends State<SimpleChipsInputWidget> {
             'Example:\nChips with phone number validation',
             textAlign: TextAlign.center,
             style: TextStyle(
-                fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black),
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
           ),
         ),
         Text(
@@ -451,10 +428,7 @@ class _SimpleChipsInputWidgetState extends State<SimpleChipsInputWidget> {
                 output = p0;
               });
             }),
-            chipTextStyle: const TextStyle(
-              color: Colors.black,
-              fontSize: 16,
-            ),
+            chipTextStyle: const TextStyle(color: Colors.black, fontSize: 16),
             deleteIcon: const Icon(
               Icons.delete,
               size: 14.0,
@@ -478,20 +452,14 @@ class _SimpleChipsInputWidgetState extends State<SimpleChipsInputWidget> {
           onPressed: (() {
             keySimpleChipsInputForm.currentState!.save();
           }),
-          child: const Text(
-            'Submit',
-            style: TextStyle(color: Colors.white),
-          ),
+          child: const Text('Submit', style: TextStyle(color: Colors.white)),
         ),
         MaterialButton(
           color: Colors.red,
           onPressed: (() {
             keySimpleChipsInput.currentState!.clearChips();
           }),
-          child: const Text(
-            'Clear',
-            style: TextStyle(color: Colors.white),
-          ),
+          child: const Text('Clear', style: TextStyle(color: Colors.white)),
         ),
       ],
     );

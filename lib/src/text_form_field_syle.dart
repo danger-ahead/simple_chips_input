@@ -1,21 +1,22 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Modifies the properties of the text field
 class TextFormFieldStyle {
-  const TextFormFieldStyle(
-      {this.maxLines = 1,
-      this.minLines = 1,
-      this.enableSuggestions = true,
-      this.showCursor = true,
-      this.cursorWidth = 2.0,
-      this.cursorHeight,
-      this.cursorRadius,
-      this.cursorColor,
-      this.keyboardType = TextInputType.text,
-      this.decoration = const InputDecoration(
-        contentPadding: EdgeInsets.all(0.0),
-        border: InputBorder.none,
-      )});
+  const TextFormFieldStyle({
+    this.maxLines = 1,
+    this.minLines = 1,
+    this.enableSuggestions = true,
+    this.showCursor = true,
+    this.cursorWidth = 2.0,
+    this.cursorHeight,
+    this.cursorRadius,
+    this.cursorColor,
+    this.keyboardType = TextInputType.text,
+    this.decoration = const InputDecoration(
+      contentPadding: EdgeInsets.all(0.0),
+      border: InputBorder.none,
+    ),
+  });
 
   /// The maximum number of lines for the text field.
   final int maxLines;

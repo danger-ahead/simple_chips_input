@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [SelectChipsInput] widget is a text field that allows the user to select chips and get the selected chips as output.
 class SelectChipsInput extends StatefulWidget {
@@ -17,10 +17,14 @@ class SelectChipsInput extends StatefulWidget {
     this.separatorCharacter,
     this.selectedChipDecoration = const BoxDecoration(),
     this.unselectedChipDecoration = const BoxDecoration(),
-    this.marginBetweenChips =
-        const EdgeInsets.symmetric(horizontal: 2.0, vertical: 1.0),
-    this.paddingInsideChipContainer =
-        const EdgeInsets.symmetric(vertical: 8.0, horizontal: 14.0),
+    this.marginBetweenChips = const EdgeInsets.symmetric(
+      horizontal: 2.0,
+      vertical: 1.0,
+    ),
+    this.paddingInsideChipContainer = const EdgeInsets.symmetric(
+      vertical: 8.0,
+      horizontal: 14.0,
+    ),
     this.paddingInsideWidgetContainer = const EdgeInsets.all(8.0),
     this.widgetContainerDecoration = const BoxDecoration(
       shape: BoxShape.rectangle,
@@ -115,44 +119,68 @@ class _SelectChipsInputState extends State<SelectChipsInput> {
     super.initState();
     assert(widget.chipsText.isNotEmpty, 'List of chips cannot be empty');
     if (widget.prefixIcons != null) {
-      assert(widget.chipsText.length == widget.prefixIcons!.length,
-          'Length of prefix icons list must be equal to length of chips text list');
+      assert(
+        widget.chipsText.length == widget.prefixIcons!.length,
+        'Length of prefix icons list must be equal to length of chips text list',
+      );
     }
     if (widget.suffixIcons != null) {
-      assert(widget.chipsText.length == widget.suffixIcons!.length,
-          'Length of suffix icons list must be equal to length of chips text list');
+      assert(
+        widget.chipsText.length == widget.suffixIcons!.length,
+        'Length of suffix icons list must be equal to length of chips text list',
+      );
     }
     if (widget.selectedPrefixIcons != null) {
-      assert(widget.chipsText.length == widget.selectedPrefixIcons!.length,
-          'Length of selected prefix icons list must be equal to length of chips text list');
-      assert(widget.selectedPrefixIcon == null,
-          'Cannot use both selectedPrefixIcon and selectedPrefixIcons simultaneously');
+      assert(
+        widget.chipsText.length == widget.selectedPrefixIcons!.length,
+        'Length of selected prefix icons list must be equal to length of chips text list',
+      );
+      assert(
+        widget.selectedPrefixIcon == null,
+        'Cannot use both selectedPrefixIcon and selectedPrefixIcons simultaneously',
+      );
     }
     if (widget.selectedSuffixIcons != null) {
-      assert(widget.chipsText.length == widget.selectedSuffixIcons!.length,
-          'Length of selected suffix icons list must be equal to length of chips text list');
-      assert(widget.selectedSuffixIcon == null,
-          'Cannot use both selectedSuffixIcon and selectedSuffixIcons simultaneously');
+      assert(
+        widget.chipsText.length == widget.selectedSuffixIcons!.length,
+        'Length of selected suffix icons list must be equal to length of chips text list',
+      );
+      assert(
+        widget.selectedSuffixIcon == null,
+        'Cannot use both selectedSuffixIcon and selectedSuffixIcons simultaneously',
+      );
     }
     if (widget.selectedPrefixIcon != null) {
-      assert(widget.selectedPrefixIcons == null,
-          'Cannot use both selectedPrefixIcon and selectedPrefixIcons simultaneously');
+      assert(
+        widget.selectedPrefixIcons == null,
+        'Cannot use both selectedPrefixIcon and selectedPrefixIcons simultaneously',
+      );
     }
     if (widget.selectedSuffixIcon != null) {
-      assert(widget.selectedSuffixIcons == null,
-          'Cannot use both selectedSuffixIcon and selectedSuffixIcons simultaneously');
+      assert(
+        widget.selectedSuffixIcons == null,
+        'Cannot use both selectedSuffixIcon and selectedSuffixIcons simultaneously',
+      );
     }
     if (!widget.onlyOneChipSelectable!) {
-      assert(widget.separatorCharacter != null,
-          'Separator character cannot be null when onlyOneChipSelectable is false');
+      assert(
+        widget.separatorCharacter != null,
+        'Separator character cannot be null when onlyOneChipSelectable is false',
+      );
     } else {
-      assert(widget.separatorCharacter == null,
-          'Separator character must be null when onlyOneChipSelectable is true');
+      assert(
+        widget.separatorCharacter == null,
+        'Separator character must be null when onlyOneChipSelectable is true',
+      );
       if (widget.preSelectedChips != null) {
-        assert(widget.preSelectedChips!.length == 1,
-            'Only one chip can be pre selected when onlyOneChipSelectable is true');
-        assert(widget.chipsText.length >= widget.preSelectedChips!.length,
-            'Length of pre selected chips list cannot be greater than length of chips text list');
+        assert(
+          widget.preSelectedChips!.length == 1,
+          'Only one chip can be pre selected when onlyOneChipSelectable is true',
+        );
+        assert(
+          widget.chipsText.length >= widget.preSelectedChips!.length,
+          'Length of pre selected chips list cannot be greater than length of chips text list',
+        );
       }
     }
 
@@ -165,90 +193,89 @@ class _SelectChipsInputState extends State<SelectChipsInput> {
   List<Widget> _buildChipsSection() {
     final List<Widget> chips = [];
     for (int i = 0; i < widget.chipsText.length; i++) {
-      chips.add(GestureDetector(
-        onTap: () {
-          // multiple chips can be selected at a time
-          if (!widget.onlyOneChipSelectable!) {
-            setState(() {
-              if (_selectedChipsIndex.contains(i)) {
-                _selectedChipsIndex.remove(i);
-              } else {
+      chips.add(
+        GestureDetector(
+          onTap: () {
+            // multiple chips can be selected at a time
+            if (!widget.onlyOneChipSelectable!) {
+              setState(() {
+                if (_selectedChipsIndex.contains(i)) {
+                  _selectedChipsIndex.remove(i);
+                } else {
+                  _selectedChipsIndex.add(i);
+                }
+              });
+              if (widget.onTap != null) {
+                String output = '';
+                for (int i in _selectedChipsIndex) {
+                  output +=
+                      widget.chipsText[i] +
+                      (widget.separatorCharacter == null
+                          ? ','
+                          : widget.separatorCharacter!);
+                }
+                widget.onTap!(output, i);
+              }
+            }
+            // only one chip can be selected at a time
+            else {
+              setState(() {
+                _selectedChipsIndex.clear();
                 _selectedChipsIndex.add(i);
+              });
+              if (widget.onTap != null) {
+                widget.onTap!(widget.chipsText[i], i);
               }
-            });
-            if (widget.onTap != null) {
-              String output = '';
-              for (int i in _selectedChipsIndex) {
-                output += widget.chipsText[i] +
-                    (widget.separatorCharacter == null
-                        ? ','
-                        : widget.separatorCharacter!);
-              }
-              widget.onTap!(output, i);
             }
-          }
-          // only one chip can be selected at a time
-          else {
-            setState(() {
-              _selectedChipsIndex.clear();
-              _selectedChipsIndex.add(i);
-            });
-            if (widget.onTap != null) {
-              widget.onTap!(widget.chipsText[i], i);
-            }
-          }
-        },
-        child: Container(
-          padding: widget.paddingInsideChipContainer,
-          margin: widget.marginBetweenChips,
-          decoration: _selectedChipsIndex.contains(i)
-              ? widget.selectedChipDecoration
-              : widget.unselectedChipDecoration,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (widget.selectedPrefixIcon != null &&
-                  _selectedChipsIndex.contains(i))
-                widget.selectedPrefixIcon as Widget,
-              if (_selectedChipsIndex.contains(i) &&
-                  widget.selectedPrefixIcons != null &&
-                  widget.selectedPrefixIcons![i] != null)
-                widget.selectedPrefixIcons![i] as Widget,
-              // no selected prefix icons are provided
-              if ((widget.prefixIcons != null &&
-                      widget.prefixIcons![i] != null &&
-                      !_selectedChipsIndex.contains(i)) ||
-                  (widget.prefixIcons != null &&
-                      widget.selectedPrefixIcons == null &&
-                      widget.selectedPrefixIcon == null))
-                widget.prefixIcons![i] as Widget,
-              Flexible(
-                child: Text(
-                  widget.chipsText[i],
-                  style: _selectedChipsIndex.contains(i)
-                      ? widget.selectedChipTextStyle
-                      : widget.unselectedChipTextStyle,
+          },
+          child: Container(
+            padding: widget.paddingInsideChipContainer,
+            margin: widget.marginBetweenChips,
+            decoration: _selectedChipsIndex.contains(i)
+                ? widget.selectedChipDecoration
+                : widget.unselectedChipDecoration,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (widget.selectedPrefixIcon != null &&
+                    _selectedChipsIndex.contains(i))
+                  widget.selectedPrefixIcon as Widget,
+                if (_selectedChipsIndex.contains(i) &&
+                    widget.selectedPrefixIcons != null &&
+                    widget.selectedPrefixIcons![i] != null)
+                  widget.selectedPrefixIcons![i] as Widget,
+                // no selected prefix icons are provided
+                if (widget.prefixIcons?[i] != null &&
+                    (!_selectedChipsIndex.contains(i) ||
+                        (widget.selectedPrefixIcons == null &&
+                            widget.selectedPrefixIcon == null)))
+                  widget.prefixIcons![i] as Widget,
+                Flexible(
+                  child: Text(
+                    widget.chipsText[i],
+                    style: _selectedChipsIndex.contains(i)
+                        ? widget.selectedChipTextStyle
+                        : widget.unselectedChipTextStyle,
+                  ),
                 ),
-              ),
-              if (widget.selectedSuffixIcon != null &&
-                  _selectedChipsIndex.contains(i))
-                widget.selectedSuffixIcon as Widget,
-              if (_selectedChipsIndex.contains(i) &&
-                  widget.selectedSuffixIcons != null &&
-                  widget.selectedSuffixIcons![i] != null)
-                widget.selectedSuffixIcons![i] as Widget,
-              // no selected suffix icons are provided
-              if ((widget.suffixIcons != null &&
-                      widget.suffixIcons![i] != null &&
-                      !_selectedChipsIndex.contains(i)) ||
-                  (widget.suffixIcons != null &&
-                      widget.selectedSuffixIcons == null &&
-                      widget.selectedSuffixIcon == null))
-                widget.suffixIcons![i] as Widget,
-            ],
+                if (widget.selectedSuffixIcon != null &&
+                    _selectedChipsIndex.contains(i))
+                  widget.selectedSuffixIcon as Widget,
+                if (_selectedChipsIndex.contains(i) &&
+                    widget.selectedSuffixIcons != null &&
+                    widget.selectedSuffixIcons![i] != null)
+                  widget.selectedSuffixIcons![i] as Widget,
+                // no selected suffix icons are provided
+                if (widget.suffixIcons?[i] != null &&
+                    (!_selectedChipsIndex.contains(i) ||
+                        (widget.selectedSuffixIcons == null &&
+                            widget.selectedSuffixIcon == null)))
+                  widget.suffixIcons![i] as Widget,
+              ],
+            ),
           ),
         ),
-      ));
+      );
     }
     return chips;
   }
@@ -263,9 +290,7 @@ class _SelectChipsInputState extends State<SelectChipsInput> {
           alignment: widget.wrapAlignment!,
           runAlignment: widget.wrapRunAlignment!,
           crossAxisAlignment: widget.wrapCrossAlignment!,
-          children: [
-            ..._buildChipsSection(),
-          ],
+          children: [..._buildChipsSection()],
         ),
       ),
     );

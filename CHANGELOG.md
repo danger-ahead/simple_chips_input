@@ -1,3 +1,10 @@
+## 2.0.0
+
+- update: minimum supported versions are now Flutter 3.50.0 and Dart 3.14.0 [BREAKING CHANGES]
+- update: migrated from the deprecated `package:flutter/material.dart` to `package:material_ui/material_ui.dart`. Apps must also use `material_ui` for their Material widgets, e.g. `MaterialApp`, `Scaffold` and `InputDecoration` [BREAKING CHANGES]
+- fix: crash when `prefixIcons` or `suffixIcons` contains null and no selected icon is set [select_chips_input]
+- update: example app
+
 ## 1.2.2
 
 - update: marginBetweenChips parameter in [simple_chips_input] now internally using spacing
